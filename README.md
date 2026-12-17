@@ -109,6 +109,25 @@ change that touches other fixtures or checks. The
 [format review](docs/engineering/portable-vault-format-review.md) explains the
 vector.
 
+While editing the source replacement fixture or how it is verified, run only that
+check:
+
+```sh
+node --test scripts/check-recovery-source-replacement-authorisation.mjs
+```
+
+Run `node scripts/check-recovery-source-replacement-authorisation.mjs` instead to
+see its one line of output. It reads
+[`recovery-source-replacement-authorisation.json`](scripts/fixtures/recovery-source-replacement-authorisation.json),
+a synthetic authorisation to replace a recovery source key. The fixture holds an
+Ed25519 authority public key, a database identity, the previous generation, the
+previous and replacement thumbprints and the signed message. The check verifies the
+signature over those fields. It then expects verification to fail when the database
+identity, the generation, the previous thumbprint or the replacement thumbprint is
+changed. It reads the fixture without changing it. The
+[Swift recovery fixture check](#swift-recovery-fixture-check) verifies the same
+fixture. Run the full command above for changes that affect more than this fixture.
+
 ### Swift recovery fixture check
 
 A Swift check reads the same committed public fixtures through CryptoKit, as a
