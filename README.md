@@ -380,6 +380,20 @@ source. The Verify workflow runs this test too.
 
 Generated bindings are committed for review and reproducible native builds. Regenerate them only through the script. Native libraries and build outputs are generated locally and are not committed.
 
+To see what the generator does before running it, ask for its help:
+
+```sh
+./scripts/generate-bindings.sh --help
+```
+
+The help text says that the script builds the bridge library with Cargo and then
+regenerates both sets of committed bindings from it, overwriting them. It lists the
+two output locations, `apps/ios/Authenticator/Generated/` for Swift and
+`apps/android/app/src/main/java/dev/getsotto/authenticator/` for Kotlin. The help
+command exits with status 0 before Cargo starts, so it builds nothing and
+overwrites nothing. The script accepts no other option, and any other argument
+prints the usage to standard error and exits with status 2.
+
 The Verify workflow runs the Rust suite, formatting and lint checks, and the
 public Node.js vectors on pull requests and pushes to `main`. Its macOS job
 runs the Swift bridge smoke test from a temporary Cargo target directory with
