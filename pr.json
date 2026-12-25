@@ -1,0 +1,7 @@
+{
+ "title": "Docs: Show how to list the portable vault Rust tests",
+ "head": "Slayerp1:fix/386-show-how-to-list-the-portable-vault-ru",
+ "base": "main",
+ "body": "Before: the README showed how to run the portable vault subset with `cargo test -p authenticator-bridge --locked portable_vault`, but not how to see which tests that filter selects, so picking one case meant reading the source.\n\nAfter: the README adds `cargo test -p authenticator-bridge --locked portable_vault -- --list`, explains that each listed name ends in `: test`, and shows how to run one discovered test on its own by passing its full name with `--exact`. It also notes that the portable vault tests are library unit tests, so the `recovery_hpke` integration test binary reports no matches for these filters.\n\nHow: one short addition under the existing portable vault command in the README. No code changes.\n\nTesting (from the repository root, Rust 1.99.0 from `rust-toolchain.toml`):\n\n- `cargo test -p authenticator-bridge --locked portable_vault -- --list`: lists 78 tests from `src/lib.rs` (for example `portable_vault::durability::preview_uses_counter_committed_during_file_read: test`) and 0 from `tests/recovery_hpke.rs`, exit 0.\n- `cargo test -p authenticator-bridge --locked portable_vault::durability::preview_uses_counter_committed_during_file_read -- --exact`: runs 1 test, passes (91 filtered out in the library, 0 run in `recovery_hpke`).\n\nCloses #386\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+ "maintainer_can_modify": true
+}
